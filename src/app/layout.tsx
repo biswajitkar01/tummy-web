@@ -75,6 +75,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { UnitProvider } from '@/lib/UnitContext';
+
 export default function RootLayout({
   children,
 }: {
@@ -96,7 +98,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-white text-tummy-dark antialiased selection:bg-tummy-purple-light selection:text-tummy-purple">
-        {children}
+        <UnitProvider>{children}</UnitProvider>
       </body>
     </html>
   );

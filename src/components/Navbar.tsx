@@ -15,11 +15,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+import { useUnit } from '@/lib/UnitContext';
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { unit, setUnit } = useUnit();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -118,7 +121,7 @@ export default function Navbar() {
                       Milk Intake Calculator
                     </span>
                     <span className="text-[11px] text-tummy-muted">
-                      Calculate daily oz &amp; ml by weight
+                      Calculate daily volumes by weight
                     </span>
                   </div>
                 </Link>
@@ -212,8 +215,34 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Desktop Download CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Right Section: Unit Toggle + Download CTA */}
+        <div className="hidden md:flex items-center gap-3.5">
+          {/* Global oz / ml Unit Toggle */}
+          <div className="inline-flex items-center p-1 bg-tummy-purple-light/80 rounded-full border border-tummy-purple/20 text-xs font-bold">
+            <button
+              onClick={() => setUnit('oz')}
+              className={`px-3 py-1 rounded-full transition-all ${
+                unit === 'oz'
+                  ? 'bg-tummy-purple text-white shadow-sm'
+                  : 'text-tummy-muted hover:text-tummy-dark'
+              }`}
+              title="Display volumes in Ounces (oz)"
+            >
+              oz
+            </button>
+            <button
+              onClick={() => setUnit('ml')}
+              className={`px-3 py-1 rounded-full transition-all ${
+                unit === 'ml'
+                  ? 'bg-tummy-purple text-white shadow-sm'
+                  : 'text-tummy-muted hover:text-tummy-dark'
+              }`}
+              title="Display volumes in Milliliters (ml)"
+            >
+              ml
+            </button>
+          </div>
+
           <a
             href={siteConfig.appStoreUrl}
             target="_blank"
@@ -225,14 +254,41 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-full hover:bg-tummy-purple-light text-tummy-dark transition-colors focus:outline-none"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Header Actions */}
+        <div className="md:hidden flex items-center gap-2">
+          {/* Mobile Unit Toggle */}
+          <div className="inline-flex items-center p-0.5 bg-tummy-purple-light/80 rounded-full border border-tummy-purple/20 text-[11px] font-bold">
+            <button
+              onClick={() => setUnit('oz')}
+              className={`px-2.5 py-0.5 rounded-full transition-all ${
+                unit === 'oz'
+                  ? 'bg-tummy-purple text-white shadow-sm'
+                  : 'text-tummy-muted'
+              }`}
+            >
+              oz
+            </button>
+            <button
+              onClick={() => setUnit('ml')}
+              className={`px-2.5 py-0.5 rounded-full transition-all ${
+                unit === 'ml'
+                  ? 'bg-tummy-purple text-white shadow-sm'
+                  : 'text-tummy-muted'
+              }`}
+            >
+              ml
+            </button>
+          </div>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-full hover:bg-tummy-purple-light text-tummy-dark transition-colors focus:outline-none"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

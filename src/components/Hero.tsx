@@ -5,8 +5,11 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { siteConfig } from '@/lib/config';
 import { Apple, ArrowDown, Droplet, Heart, ShieldCheck } from 'lucide-react';
+import { useUnit } from '@/lib/UnitContext';
 
 export default function Hero() {
+  const { unit, formatVolume } = useUnit();
+
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
       {/* Background Subtle Organic Gradient Blobs */}
@@ -118,7 +121,9 @@ export default function Hero() {
               </div>
               <div>
                 <span className="block text-[10px] uppercase text-tummy-muted font-bold tracking-wider">Express</span>
-                <span className="text-tummy-purple font-bold">92 ml</span>
+                <span className="text-tummy-purple font-bold">
+                  {unit === 'oz' ? '3.1 oz' : '92 ml'}
+                </span>
               </div>
             </motion.div>
 

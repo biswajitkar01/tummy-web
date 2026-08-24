@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Baby,
@@ -11,27 +11,30 @@ import {
   Sparkles,
   ArrowRight,
   Apple,
-  CheckCircle2,
 } from 'lucide-react';
 import { siteConfig } from '@/lib/config';
+import { useUnit } from '@/lib/UnitContext';
 
 export default function MilkCalculator() {
-  const [unit, setUnit] = useState<'lbs' | 'kg'>('lbs');
-  const [weight, setWeight] = useState<number>(11); // in current unit
+  const { unit, setUnit } = useUnit();
+  // Weight stored in lbs internally
+  const [weightLbs, setWeightLbs] = useState<number>(11);
   const [feedFrequency, setFeedFrequency] = useState<number>(7); // feeds per day
   const [ageRange, setAgeRange] = useState<string>('1-2m'); // 'newborn', '1-2m', '2-4m', '4-6m', '6m+'
   const [feedType, setFeedType] = useState<'breastmilk' | 'formula' | 'combo'>('combo');
 
-  // Convert weight to lbs for internal AAP calculation (approx 2.5 oz per lb)
-  const weightInLbs = useMemo(() => {
-    return unit === 'lbs' ? weight : weight * 2.20462;
-  }, [unit, weight]);
+  // Display weight based on global unit
+  const displayWeight = useMemo(() => {
+    return unit === 'oz'
+      ? Math.round(weightLbs * 10) / 10
+      : Math.round((weightLbs / 2.20462) * 10) / 10;
+  }, [unit, weightLbs]);
 
-  // AAP clinical rule of thumb: ~2.5 oz per pound of body weight per 24 hours (capped between 16 and 32 oz for typical infants)
+  // AAP clinical rule of thumb: ~2.5 oz per pound of body weight per 24 hours
   const calculationResults = useMemo(() => {
-    let dailyMinOz = Math.max(14, Math.round(weightInLbs * 2.3 * 10) / 10);
-    let dailyMaxOz = Math.min(34, Math.round(weightInLbs * 2.7 * 10) / 10);
-    let dailyAvgOz = Math.round(weightInLbs * 2.5 * 10) / 10;
+    let dailyMinOz = Math.max(14, Math.round(weightLbs * 2.3 * 10) / 10);
+    let dailyMaxOz = Math.min(34, Math.round(weightLbs * 2.7 * 10) / 10);
+    let dailyAvgOz = Math.round(weightLbs * 2.5 * 10) / 10;
 
     // Age adjustments
     if (ageRange === 'newborn') {
@@ -43,22 +46,36 @@ export default function MilkCalculator() {
     }
 
     const dailyAvgMl = Math.round(dailyAvgOz * 29.5735);
+    const dailyMinMl = Math.round(dailyMinOz * 29.5735);
+    const dailyMaxMl = Math.round(dailyMaxOz * 29.5735);
+
     const perFeedOz = Math.round((dailyAvgOz / feedFrequency) * 10) / 10;
     const perFeedMl = Math.round(perFeedOz * 29.5735);
     const perFeedMinOz = Math.round((dailyMinOz / feedFrequency) * 10) / 10;
     const perFeedMaxOz = Math.round((dailyMaxOz / feedFrequency) * 10) / 10;
+    const perFeedMinMl = Math.round(perFeedMinOz * 29.5735);
+    const perFeedMaxMl = Math.round(perFeedMaxOz * 29.5735);
 
     return {
-      dailyAvgOz,
-      dailyAvgMl,
-      dailyMinOz,
-      dailyMaxOz,
-      perFeedOz,
-      perFeedMl,
-      perFeedMinOz,
-      perFeedMaxOz,
+      dailyAvg: unit === 'oz' ? dailyAvgOz : dailyAvgMl,
+      dailyMin: unit === 'oz' ? dailyMinOz : dailyMinMl,
+      dailyMax: unit === 'oz' ? dailyMaxOz : dailyMaxMl,
+      perFeed: unit === 'oz' ? perFeedOz : perFeedMl,
+      perFeedMin: unit === 'oz' ? perFeedMinOz : perFeedMinMl,
+      perFeedMax: unit === 'oz' ? perFeedMaxOz : perFeedMaxMl,
+      unitLabel: unit === 'oz' ? 'oz' : 'ml',
+      weightLabel: unit === 'oz' ? 'lbs' : 'kg',
     };
-  }, [weightInLbs, feedFrequency, ageRange]);
+  }, [weightLbs, feedFrequency, ageRange, unit]);
+
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = parseFloat(e.target.value);
+    if (unit === 'oz') {
+      setWeightLbs(val);
+    } else {
+      setWeightLbs(val * 2.20462);
+    }
+  };
 
   return (
     <div className="w-full bg-white rounded-3xl border border-tummy-card-border shadow-tummy-card p-6 sm:p-10">
@@ -80,34 +97,24 @@ export default function MilkCalculator() {
         {/* Unit Selector */}
         <div className="flex items-center self-start sm:self-auto bg-tummy-purple-light/60 p-1 rounded-2xl border border-tummy-purple/20">
           <button
-            onClick={() => {
-              if (unit !== 'lbs') {
-                setUnit('lbs');
-                setWeight(Math.round(weight * 2.20462 * 10) / 10);
-              }
-            }}
+            onClick={() => setUnit('oz')}
             className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
-              unit === 'lbs'
+              unit === 'oz'
                 ? 'bg-tummy-purple text-white shadow-sm'
                 : 'text-tummy-muted hover:text-tummy-dark'
             }`}
           >
-            Pounds (lbs / oz)
+            Ounces &amp; Pounds
           </button>
           <button
-            onClick={() => {
-              if (unit !== 'kg') {
-                setUnit('kg');
-                setWeight(Math.round((weight / 2.20462) * 10) / 10);
-              }
-            }}
+            onClick={() => setUnit('ml')}
             className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
-              unit === 'kg'
+              unit === 'ml'
                 ? 'bg-tummy-purple text-white shadow-sm'
                 : 'text-tummy-muted hover:text-tummy-dark'
             }`}
           >
-            Kilograms (kg / ml)
+            Milliliters &amp; Kilograms
           </button>
         </div>
       </div>
@@ -152,21 +159,21 @@ export default function MilkCalculator() {
                 Baby Weight
               </label>
               <span className="text-lg font-bold text-tummy-purple">
-                {weight} {unit}
+                {displayWeight} {calculationResults.weightLabel}
               </span>
             </div>
             <input
               type="range"
-              min={unit === 'lbs' ? 5 : 2.3}
-              max={unit === 'lbs' ? 26 : 12}
+              min={unit === 'oz' ? 5 : 2.3}
+              max={unit === 'oz' ? 26 : 12}
               step={0.1}
-              value={weight}
-              onChange={(e) => setWeight(parseFloat(e.target.value))}
+              value={displayWeight}
+              onChange={handleSliderChange}
               className="w-full h-2 bg-tummy-purple-light rounded-lg appearance-none cursor-pointer accent-tummy-purple"
             />
             <div className="flex justify-between text-[11px] text-tummy-muted font-medium">
-              <span>{unit === 'lbs' ? '5 lbs (Premie/Small)' : '2.3 kg'}</span>
-              <span>{unit === 'lbs' ? '26 lbs (1 Year)' : '12 kg'}</span>
+              <span>{unit === 'oz' ? '5 lbs' : '2.3 kg'}</span>
+              <span>{unit === 'oz' ? '26 lbs' : '12 kg'}</span>
             </div>
           </div>
 
@@ -237,7 +244,7 @@ export default function MilkCalculator() {
               </span>
             </div>
 
-            {/* Main Result Card */}
+            {/* Main Result Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Per Feed Card */}
               <div className="bg-white p-5 rounded-2xl border border-tummy-card-border shadow-sm">
@@ -246,15 +253,14 @@ export default function MilkCalculator() {
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-3xl font-extrabold text-tummy-dark">
-                    {calculationResults.perFeedOz}
+                    {calculationResults.perFeed}
                   </span>
-                  <span className="text-sm font-bold text-tummy-purple">oz</span>
+                  <span className="text-sm font-bold text-tummy-purple">
+                    {calculationResults.unitLabel}
+                  </span>
                 </div>
-                <span className="text-xs font-semibold text-tummy-muted block mt-1">
-                  ≈ {calculationResults.perFeedMl} ml per bottle
-                </span>
                 <div className="mt-3 pt-3 border-t border-tummy-card-border text-[11px] text-tummy-muted">
-                  Range: {calculationResults.perFeedMinOz}–{calculationResults.perFeedMaxOz} oz
+                  Range: {calculationResults.perFeedMin}–{calculationResults.perFeedMax} {calculationResults.unitLabel}
                 </div>
               </div>
 
@@ -265,15 +271,14 @@ export default function MilkCalculator() {
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-3xl font-extrabold text-tummy-purple">
-                    {calculationResults.dailyAvgOz}
+                    {calculationResults.dailyAvg}
                   </span>
-                  <span className="text-sm font-bold text-tummy-purple">oz</span>
+                  <span className="text-sm font-bold text-tummy-purple">
+                    {calculationResults.unitLabel}
+                  </span>
                 </div>
-                <span className="text-xs font-semibold text-tummy-muted block mt-1">
-                  ≈ {calculationResults.dailyAvgMl} ml / 24 hours
-                </span>
                 <div className="mt-3 pt-3 border-t border-tummy-card-border text-[11px] text-tummy-muted">
-                  Range: {calculationResults.dailyMinOz}–{calculationResults.dailyMaxOz} oz
+                  Range: {calculationResults.dailyMin}–{calculationResults.dailyMax} {calculationResults.unitLabel}
                 </div>
               </div>
             </div>
@@ -285,7 +290,7 @@ export default function MilkCalculator() {
                 <strong className="text-tummy-purple block font-semibold mb-0.5">
                   Feeding On Cue vs Schedule:
                 </strong>
-                Always follow your baby&apos;s hunger and fullness cues (rooting, hand sucking vs turning away). Formula and expressed milk volumes naturally fluctuate during growth spurts at 3 weeks, 6 weeks, and 3 months.
+                Always follow your baby&apos;s hunger and fullness cues (rooting, hand sucking vs turning away). Milk intake fluctuates during natural growth spurts at 3 weeks, 6 weeks, and 3 months.
               </div>
             </div>
           </div>
@@ -295,7 +300,7 @@ export default function MilkCalculator() {
             <div className="space-y-1 text-center sm:text-left">
               <h4 className="text-base font-bold text-white flex items-center justify-center sm:justify-start gap-2">
                 <Heart className="w-4 h-4 text-tummy-pink fill-tummy-pink" />
-                Track every ounce in Tummy
+                Track every feed in Tummy
               </h4>
               <p className="text-xs text-white/70">
                 Log milk bottles, nursing timers &amp; spills in one tap on your iPhone.

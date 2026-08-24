@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MilkCalculator from '@/components/tools/MilkCalculator';
+import MilkCalculatorEditorial from '@/components/tools/MilkCalculatorEditorial';
 import FAQAccordion, { FAQItem } from '@/components/FAQAccordion';
 import { siteConfig } from '@/lib/config';
 import {
@@ -152,74 +153,8 @@ export default function MilkCalculatorPage() {
           <MilkCalculator />
         </div>
 
-        {/* Editorial Clinical Guide Content */}
-        <article className="prose prose-slate max-w-none space-y-12 mb-20">
-          <section className="bg-tummy-surface p-8 sm:p-10 rounded-3xl border border-tummy-card-border space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-tummy-dark">
-              How the AAP Milk Intake Calculation Works
-            </h2>
-            <p className="text-tummy-muted leading-relaxed">
-              For healthy, full-term infants who have not yet started solid foods, the American Academy of Pediatrics recommends calculating total 24-hour intake using the formula:
-            </p>
-            <div className="bg-white p-5 rounded-2xl border border-tummy-purple-light/80 text-center font-mono text-sm sm:text-base text-tummy-purple font-bold">
-              Total Daily Intake (oz) = Baby Weight in Pounds × 2.5
-            </div>
-            <p className="text-tummy-muted text-sm leading-relaxed">
-              To determine bottle size per feed, divide this total by the number of feeds your baby drinks throughout the 24-hour cycle. For example, if a 12-pound baby feeds 6 times a day: <strong>30 oz ÷ 6 = 5.0 oz (150 ml) per bottle</strong>.
-            </p>
-          </section>
-
-          {/* Reference Table */}
-          <section className="space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-tummy-dark">
-              General Feeding Guidelines by Baby Age
-            </h2>
-            <div className="overflow-x-auto rounded-3xl border border-tummy-card-border shadow-sm">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-tummy-purple-subtle text-tummy-dark font-bold text-xs uppercase tracking-wider border-b border-tummy-card-border">
-                  <tr>
-                    <th className="p-4 sm:p-5">Baby Age</th>
-                    <th className="p-4 sm:p-5">Feeding Frequency</th>
-                    <th className="p-4 sm:p-5">Volume per Feed</th>
-                    <th className="p-4 sm:p-5">Daily 24h Average</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-tummy-card-border font-medium text-tummy-muted">
-                  <tr className="hover:bg-tummy-surface transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-tummy-dark">0–2 Weeks</td>
-                    <td className="p-4 sm:p-5">Every 2–3 hours (8–12×)</td>
-                    <td className="p-4 sm:p-5">1.5–3.0 oz (45–90 ml)</td>
-                    <td className="p-4 sm:p-5">16–24 oz (480–720 ml)</td>
-                  </tr>
-                  <tr className="hover:bg-tummy-surface transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-tummy-dark">1–2 Months</td>
-                    <td className="p-4 sm:p-5">Every 3–4 hours (6–8×)</td>
-                    <td className="p-4 sm:p-5">3.0–4.5 oz (90–135 ml)</td>
-                    <td className="p-4 sm:p-5">24–28 oz (720–840 ml)</td>
-                  </tr>
-                  <tr className="hover:bg-tummy-surface transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-tummy-dark">2–4 Months</td>
-                    <td className="p-4 sm:p-5">Every 3–4 hours (5–7×)</td>
-                    <td className="p-4 sm:p-5">4.0–6.0 oz (120–180 ml)</td>
-                    <td className="p-4 sm:p-5">26–32 oz (780–960 ml)</td>
-                  </tr>
-                  <tr className="hover:bg-tummy-surface transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-tummy-dark">4–6 Months</td>
-                    <td className="p-4 sm:p-5">Every 4–5 hours (4–6×)</td>
-                    <td className="p-4 sm:p-5">6.0–8.0 oz (180–240 ml)</td>
-                    <td className="p-4 sm:p-5">28–32 oz (840–960 ml)</td>
-                  </tr>
-                  <tr className="hover:bg-tummy-surface transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-tummy-dark">6–12 Months</td>
-                    <td className="p-4 sm:p-5">4–5 feeds + solids</td>
-                    <td className="p-4 sm:p-5">6.0–8.0 oz (180–240 ml)</td>
-                    <td className="p-4 sm:p-5">24–30 oz + solid foods</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </article>
+        {/* Dynamic Editorial & Reference Table */}
+        <MilkCalculatorEditorial />
 
         {/* FAQ Accordions */}
         <section className="mb-20">

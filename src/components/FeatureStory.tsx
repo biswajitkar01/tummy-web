@@ -3,8 +3,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Droplet, Plus, Clock, Users, Bell, AlertTriangle, Moon } from 'lucide-react';
+import { useUnit } from '@/lib/UnitContext';
 
 export default function FeatureStory() {
+  const { unit } = useUnit();
+
   return (
     <section id="features" className="py-24 md:py-36 relative bg-white overflow-hidden">
       {/* Background Soft Blobs */}
@@ -52,7 +55,7 @@ export default function FeatureStory() {
               </li>
               <li className="flex items-center gap-3 text-sm text-tummy-dark font-medium">
                 <span className="w-5 h-5 rounded-full bg-tummy-purple-light text-tummy-purple flex items-center justify-center text-xs font-bold">✓</span>
-                Expressed Milk Bank (38 ml Available)
+                Expressed Milk Bank ({unit === 'oz' ? '1.3 oz' : '38 ml'} Available)
               </li>
               <li className="flex items-center gap-3 text-sm text-tummy-dark font-medium">
                 <span className="w-5 h-5 rounded-full bg-tummy-orange-light text-tummy-orange flex items-center justify-center text-xs font-bold">✓</span>
@@ -88,7 +91,9 @@ export default function FeatureStory() {
                 </div>
                 <div>
                   <span className="text-xs font-medium text-tummy-muted block">Expressed Milk</span>
-                  <span className="text-xl font-bold text-tummy-purple">38 ml</span>
+                  <span className="text-xl font-bold text-tummy-purple">
+                    {unit === 'oz' ? '1.3 oz' : '38 ml'}
+                  </span>
                   <span className="text-[11px] text-tummy-purple/80 font-semibold block mt-1">Bank Available</span>
                 </div>
               </div>
@@ -100,7 +105,9 @@ export default function FeatureStory() {
                 </div>
                 <div>
                   <span className="text-xs font-medium text-tummy-muted block">Spill Log</span>
-                  <span className="text-xl font-bold text-tummy-orange">10 ml</span>
+                  <span className="text-xl font-bold text-tummy-orange">
+                    {unit === 'oz' ? '0.3 oz' : '10 ml'}
+                  </span>
                   <span className="text-[11px] text-tummy-orange/90 font-semibold block mt-1">Tracked Wasted Milk</span>
                 </div>
               </div>
