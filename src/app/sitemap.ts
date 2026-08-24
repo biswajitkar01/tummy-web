@@ -2,12 +2,25 @@ import { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', '/privacy', '/terms', '/support', '/delete-account'];
+  const routes: { path: string; priority: number; changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never' }[] = [
+    { path: '', priority: 1.0, changeFrequency: 'daily' },
+    { path: '/tools/baby-milk-calculator', priority: 0.95, changeFrequency: 'weekly' },
+    { path: '/guides/baby-feeding-chart', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/guides/breastfeeding-pumping-guide', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/guides/newborn-wake-windows-sleep', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/guides/baby-growth-percentiles', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/guides/baby-diaper-tracker', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/compare/best-baby-tracker-apps', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/support', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/privacy', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/terms', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/delete-account', priority: 0.6, changeFrequency: 'monthly' },
+  ];
 
   return routes.map((route) => ({
-    url: `${siteConfig.url}${route}`,
+    url: `${siteConfig.url}${route.path}`,
     lastModified: new Date().toISOString(),
-    changeFrequency: 'monthly',
-    priority: route === '' ? 1.0 : 0.8,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }

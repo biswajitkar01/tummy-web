@@ -185,12 +185,17 @@ export default function FeatureStory() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="p-8 sm:p-10 rounded-3xl bg-tummy-purple-subtle border border-tummy-purple-light space-y-6 hover:shadow-tummy-card transition-all"
           >
-            <div className="w-12 h-12 rounded-2xl bg-tummy-purple text-white flex items-center justify-center">
-              <Users className="w-6 h-6" />
+            <div className="flex items-center justify-between">
+              <div className="w-12 h-12 rounded-2xl bg-tummy-purple text-white flex items-center justify-center">
+                <Users className="w-6 h-6" />
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-tummy-purple text-xs font-bold border border-tummy-purple/20">
+                WebRTC + iCloud
+              </span>
             </div>
-            <h3 className="text-2xl font-bold text-tummy-dark">Caregivers Together</h3>
+            <h3 className="text-2xl font-bold text-tummy-dark">Caregivers Together &amp; Local Wi-Fi Sync</h3>
             <p className="text-tummy-muted text-base leading-relaxed">
-              Keep caregivers, partners, grandparents and babysitters on the same page with private Apple CloudKit family sync.
+              When at home on the same Wi-Fi network, Tummy syncs feeds and timers instantly peer-to-peer using <strong>WebRTC</strong> (sub-second zero latency). Away from home? It effortlessly switches to secure Apple CloudKit sync.
             </p>
           </motion.div>
         </div>

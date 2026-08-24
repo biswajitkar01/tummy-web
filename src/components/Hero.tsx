@@ -62,15 +62,15 @@ export default function Hero() {
           </div>
 
           {/* Micro Trust Details */}
-          <div className="flex items-center justify-center lg:justify-start gap-6 text-xs text-tummy-muted-light font-medium pt-2">
-            <span className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs text-tummy-muted-light font-medium pt-2">
+            <span className="flex items-center gap-1.5 text-tummy-dark font-semibold">
               <ShieldCheck className="w-4 h-4 text-tummy-purple" />
-              Private iCloud Sync
+              Private iCloud &amp; Local Wi-Fi Sync
             </span>
             <span>•</span>
-            <span>Caregiver Sharing</span>
+            <span className="text-tummy-purple font-semibold">Instant WebRTC P2P</span>
             <span>•</span>
-            <span>No Ads</span>
+            <span>Zero Ads</span>
           </div>
         </motion.div>
 

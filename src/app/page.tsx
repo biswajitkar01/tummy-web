@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import FeatureStory from '@/components/FeatureStory';
 import AppShowcase from '@/components/AppShowcase';
+import GuidesAndToolsSection from '@/components/GuidesAndToolsSection';
 import HumanSection from '@/components/HumanSection';
 import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
@@ -15,6 +16,7 @@ export default function HomePage() {
         <Hero />
         <FeatureStory />
         <AppShowcase />
+        <GuidesAndToolsSection />
         <HumanSection />
         <FinalCTA />
       </article>

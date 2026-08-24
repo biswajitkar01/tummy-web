@@ -23,6 +23,11 @@ const faqList: FAQItem[] = [
       'Tummy uses Apple\'s built-in iCloud / CloudKit service. As long as you are signed into your Apple ID on your iPhone and have iCloud turned on for Tummy, your logs will automatically sync securely across your devices without needing a separate account login.',
   },
   {
+    question: 'How does Local Wi-Fi (WebRTC) Sync work?',
+    answer:
+      'Tummy includes an innovative instant local synchronization engine powered by WebRTC. When you and your partner or caregiver are connected to the same home Wi-Fi network, baby logs, feeds, and timers sync peer-to-peer within milliseconds without needing a cloud roundtrip. When away from home, Tummy automatically and securely syncs via Apple iCloud.',
+  },
+  {
     question: 'How do I share a baby with another caregiver?',
     answer:
       'Go to the "More" tab in Tummy, tap "Shared Caregivers", and select "Invite Caregiver". You can send an invite link directly via iMessage, WhatsApp, or Email. Once accepted, both caregivers can view and log feeds in real time.',

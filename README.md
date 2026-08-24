@@ -35,7 +35,7 @@ export const siteConfig = {
   name: 'Tummy',
   domain: 'tummy.health',
   url: 'https://tummy.health',
-  appStoreUrl: 'https://apps.apple.com/app/tummy-baby-tracker/id6742398412', // Change App Store Link Here
+  appStoreUrl: 'https://apps.apple.com/us/app/tummy-baby-health-monitor/id6798495298', // Change App Store Link Here
   supportEmail: 'support@tummy.health',                                       // Change Support Email Here
   copyrightYear: 2026,
   // ...
