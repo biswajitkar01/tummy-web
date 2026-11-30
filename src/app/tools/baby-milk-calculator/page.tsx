@@ -156,6 +156,27 @@ export default function MilkCalculatorPage() {
         {/* Dynamic Editorial & Reference Table */}
         <MilkCalculatorEditorial />
 
+        {/* Related Calculators & Guides */}
+        <section className="mb-16 space-y-4">
+          <h2 className="text-2xl font-bold text-tummy-dark">
+            More Free Baby Feeding Tools &amp; Schedules
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/tools/breast-milk-storage-checker" className="p-5 rounded-2xl bg-tummy-surface border border-tummy-card-border hover:border-tummy-purple/40 transition-all group">
+              <div className="text-xs font-bold text-tummy-purple uppercase">CDC 4-4-6 Tool</div>
+              <div className="font-bold text-tummy-dark mt-1 group-hover:text-tummy-purple">Breast Milk Storage Guidelines Checker →</div>
+            </Link>
+            <Link href="/tools/formula-feeding-calculator" className="p-5 rounded-2xl bg-tummy-surface border border-tummy-card-border hover:border-tummy-purple/40 transition-all group">
+              <div className="text-xs font-bold text-tummy-purple uppercase">Formula Tool</div>
+              <div className="font-bold text-tummy-dark mt-1 group-hover:text-tummy-purple">Baby Formula Feeding Calculator →</div>
+            </Link>
+            <Link href="/guides/newborn-feeding-schedule" className="p-5 rounded-2xl bg-tummy-surface border border-tummy-card-border hover:border-tummy-purple/40 transition-all group">
+              <div className="text-xs font-bold text-tummy-purple uppercase">Weeks 1–4</div>
+              <div className="font-bold text-tummy-dark mt-1 group-hover:text-tummy-purple">Newborn Feeding Schedule →</div>
+            </Link>
+          </div>
+        </section>
+
         {/* FAQ Accordions */}
         <section className="mb-20">
           <div className="text-center space-y-2 mb-10">

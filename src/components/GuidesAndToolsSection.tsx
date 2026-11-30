@@ -39,29 +39,32 @@ export default function GuidesAndToolsSection() {
           </p>
         </div>
 
-        {/* Featured Interactive Tool Banner */}
-        <div className="bg-gradient-to-br from-tummy-purple-subtle via-white to-tummy-pink-light/30 rounded-3xl p-8 sm:p-12 border border-tummy-card-border shadow-tummy-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-4 text-left">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tummy-purple text-white text-xs font-bold uppercase tracking-wider">
-              <Calculator className="w-3.5 h-3.5" />
-              Interactive Tool
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-tummy-dark">
-              Baby Milk Intake Calculator (oz &amp; ml)
-            </h3>
-            <p className="text-tummy-muted text-sm sm:text-base leading-relaxed">
-              Calculate exact 24-hour total volumes and single bottle amounts based on your baby&apos;s current weight, age, and feed method (breastmilk or formula).
-            </p>
-          </div>
-          <div className="lg:col-span-4 flex justify-start lg:justify-end">
+        {/* Interactive Tools Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {siteConfig.tools.map((tool) => (
             <Link
-              href="/tools/baby-milk-calculator"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-tummy-purple text-white text-sm font-bold shadow-tummy-button hover:bg-tummy-purple-hover hover:scale-[1.02] active:scale-[0.98] transition-all"
+              key={tool.href}
+              href={tool.href}
+              className="h-full flex flex-col justify-between p-7 rounded-3xl bg-gradient-to-br from-tummy-purple-subtle via-white to-tummy-pink-light/20 border border-tummy-purple/20 shadow-tummy-card hover:border-tummy-purple/50 hover:-translate-y-1 transition-all group"
             >
-              Launch Calculator
-              <ArrowRight className="w-4 h-4" />
+              <div className="space-y-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tummy-purple text-white text-[11px] font-bold uppercase tracking-wider">
+                  <Calculator className="w-3.5 h-3.5" />
+                  {tool.badge}
+                </span>
+                <h3 className="text-xl font-extrabold text-tummy-dark group-hover:text-tummy-purple transition-colors leading-snug">
+                  {tool.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-tummy-muted leading-relaxed">
+                  {tool.description}
+                </p>
+              </div>
+              <div className="pt-6 inline-flex items-center gap-1.5 text-xs font-bold text-tummy-purple group-hover:translate-x-1 transition-transform">
+                Open Free Tool
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
             </Link>
-          </div>
+          ))}
         </div>
 
         {/* 6 Essential Baby Care Guides Grid */}

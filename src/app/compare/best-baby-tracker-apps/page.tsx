@@ -238,6 +238,36 @@ export default function BestBabyTrackerAppsPage() {
           </section>
         </article>
 
+        {/* 1-on-1 Deep-Dive Comparisons */}
+        <section className="mb-16 space-y-4">
+          <h2 className="text-2xl font-bold text-tummy-dark">
+            1-on-1 Baby Tracker Comparisons
+          </h2>
+          <p className="text-sm text-tummy-muted">
+            Deciding between Tummy and a specific app? Read our dedicated side-by-side breakdowns:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { href: '/compare/tummy-vs-huckleberry', title: 'Tummy vs Huckleberry', desc: 'Free, private alternative without subscription upsells' },
+              { href: '/compare/tummy-vs-nara-baby', title: 'Tummy vs Nara Baby', desc: 'Zero-account iCloud privacy & offline local Wi-Fi sync' },
+              { href: '/compare/tummy-vs-baby-tracker', title: 'Tummy vs Baby Tracker', desc: 'Modern, ad-free iOS design vs. legacy banner ads' },
+              { href: '/compare/tummy-vs-sprout-baby', title: 'Tummy vs Sprout Baby', desc: 'Calm everyday tracking without subscription bloat' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="p-5 rounded-2xl bg-tummy-surface border border-tummy-card-border hover:border-tummy-purple/40 transition-all group flex items-center justify-between gap-4"
+              >
+                <div>
+                  <div className="font-bold text-tummy-dark group-hover:text-tummy-purple transition-colors">{item.title}</div>
+                  <div className="text-xs text-tummy-muted mt-0.5">{item.desc}</div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-tummy-purple shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* FAQs */}
         <section className="mb-20">
           <div className="space-y-2 mb-10">

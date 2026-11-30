@@ -53,6 +53,20 @@ export const siteConfig = {
       icon: 'calculator',
       badge: 'Interactive Tool',
     },
+    {
+      title: 'Breast Milk Storage Guidelines Checker',
+      description: 'Check official CDC & AAP safe durations for room temp, fridge, freezer, thawed, and leftover breast milk.',
+      href: '/tools/breast-milk-storage-checker',
+      icon: 'thermometer',
+      badge: 'CDC 4-4-6 Tool',
+    },
+    {
+      title: 'Baby Formula Feeding Calculator',
+      description: 'Calculate exact daily and per-bottle formula volume (oz & ml) by weight using the AAP 2.5 oz/lb rule.',
+      href: '/tools/formula-feeding-calculator',
+      icon: 'droplet',
+      badge: 'Formula Tool',
+    },
   ],
 
   guides: [
@@ -61,6 +75,30 @@ export const siteConfig = {
       description: 'Comprehensive month-by-month feeding guide with ounces, nursing frequency, and solids milestones.',
       href: '/guides/baby-feeding-chart',
       badge: 'AAP Guidelines',
+    },
+    {
+      title: 'Newborn Feeding Schedule (Weeks 1–4)',
+      description: 'Day-by-day newborn stomach size, feeding amounts (oz & ml), 24-hour routine, and wet diaper checkpoints.',
+      href: '/guides/newborn-feeding-schedule',
+      badge: 'Newborn Guide',
+    },
+    {
+      title: 'How Much Should a 1-Month-Old Eat? (oz & ml)',
+      description: 'Exact 1-month-old breast milk and formula amounts per feed, daily totals, and sample 24-hour schedule.',
+      href: '/guides/1-month-old-feeding-schedule',
+      badge: '1 Month Old',
+    },
+    {
+      title: 'How Much Should a 2-Month-Old Eat? (oz & ml)',
+      description: 'Exact 2-month-old feeding amounts (4–5 oz per bottle), breast milk vs. formula chart, and sleep rhythm.',
+      href: '/guides/2-month-old-feeding-schedule',
+      badge: '2 Months Old',
+    },
+    {
+      title: 'Baby Formula Feeding Chart (0–12 Months)',
+      description: 'Complete infant formula chart by age and weight, daily maximums, and CDC 2-1-24 safe formula storage rules.',
+      href: '/guides/formula-feeding-chart',
+      badge: 'Formula Guide',
     },
     {
       title: 'Breastfeeding & Pumping Master Guide',
@@ -91,6 +129,18 @@ export const siteConfig = {
       description: 'Comparing Tummy vs Huckleberry, Baby Tracker, Sprout, and Nara Baby on privacy, ads, and ease.',
       href: '/compare/best-baby-tracker-apps',
       badge: 'App Comparison',
+    },
+    {
+      title: 'Tummy vs Huckleberry (Free & Private Alternative)',
+      description: 'Side-by-side comparison of Tummy and Huckleberry on Apple iCloud privacy, ads, partner sync, and pricing.',
+      href: '/compare/tummy-vs-huckleberry',
+      badge: '1-on-1 Review',
+    },
+    {
+      title: 'Tummy vs Nara Baby (iCloud & Wi-Fi Sync)',
+      description: 'Comparing two ad-free minimalist baby trackers on account requirements, local Wi-Fi sync, and milk bank tools.',
+      href: '/compare/tummy-vs-nara-baby',
+      badge: '1-on-1 Review',
     },
   ],
 

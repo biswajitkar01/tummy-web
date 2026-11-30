@@ -144,6 +144,36 @@ export default function BabyFeedingChartPage() {
         {/* Feeding Table Master Chart & Dynamic Guide Content */}
         <BabyFeedingChartContent />
 
+        {/* Dedicated Age & Formula Deep-Dive Links */}
+        <section className="mb-16 space-y-4">
+          <h2 className="text-2xl font-bold text-tummy-dark">
+            Age-Specific &amp; Formula Feeding Guides
+          </h2>
+          <p className="text-sm text-tummy-muted">
+            Looking for exact oz/ml amounts and a sample 24-hour routine for your baby&apos;s exact stage?
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { href: '/guides/newborn-feeding-schedule', label: 'Weeks 1–4', title: 'Newborn Feeding Schedule (Day-by-Day)' },
+              { href: '/guides/1-month-old-feeding-schedule', label: '1 Month Old', title: 'How Much Should a 1-Month-Old Eat?' },
+              { href: '/guides/2-month-old-feeding-schedule', label: '2 Months Old', title: 'How Much Should a 2-Month-Old Eat?' },
+              { href: '/guides/formula-feeding-chart', label: 'Formula Guide', title: 'Baby Formula Feeding Chart (0–12m)' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="p-5 rounded-2xl bg-tummy-surface border border-tummy-card-border hover:border-tummy-purple/40 transition-all group flex items-center justify-between gap-4"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-tummy-purple">{item.label}</span>
+                  <div className="font-bold text-tummy-dark group-hover:text-tummy-purple transition-colors mt-0.5">{item.title}</div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-tummy-purple shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* FAQs */}
         <section className="mb-20">
           <div className="space-y-2 mb-10">
