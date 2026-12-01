@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MilkCalculator from '@/components/tools/MilkCalculator';
+import FormulaWeightTable from '@/components/tools/FormulaWeightTable';
 import FAQAccordion, { FAQItem } from '@/components/FAQAccordion';
 import { siteConfig } from '@/lib/config';
 import {
@@ -66,14 +67,6 @@ const faqs: FAQItem[] = [
   },
 ];
 
-const weightQuickTable = [
-  { weight: '8 lbs (3.6 kg)', daily: '20 oz (590 ml)', bottles: '8 bottles', perBottle: '2.5 oz (75 ml)' },
-  { weight: '10 lbs (4.5 kg)', daily: '25 oz (740 ml)', bottles: '7 bottles', perBottle: '3.5 oz (105 ml)' },
-  { weight: '12 lbs (5.4 kg)', daily: '30 oz (890 ml)', bottles: '6 bottles', perBottle: '5 oz (150 ml)' },
-  { weight: '14 lbs (6.4 kg)', daily: '32 oz max (950 ml)', bottles: '5–6 bottles', perBottle: '5.5–6.5 oz (160–190 ml)' },
-  { weight: '16+ lbs (7.3+ kg)', daily: '28–32 oz (830–950 ml)', bottles: '4–5 bottles', perBottle: '6–7.5 oz (180–220 ml)' },
-];
-
 export default function FormulaFeedingCalculatorPage() {
   const url = '/tools/formula-feeding-calculator';
   const breadcrumbs = [
@@ -133,34 +126,8 @@ export default function FormulaFeedingCalculatorPage() {
           <MilkCalculator />
         </section>
 
-        {/* Weight Quick Reference Table */}
-        <section className="mb-16 space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-tummy-dark">
-            Formula Intake by Baby Weight (Quick Reference)
-          </h2>
-          <div className="overflow-x-auto rounded-3xl border border-tummy-card-border shadow-tummy-card">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-tummy-surface border-b border-tummy-card-border text-xs uppercase tracking-wider text-tummy-muted">
-                  <th className="py-4 px-5 font-bold">Baby Weight</th>
-                  <th className="py-4 px-5 font-bold">Daily Formula Total</th>
-                  <th className="py-4 px-5 font-bold">Typical Bottles / Day</th>
-                  <th className="py-4 px-5 font-bold">Amount per Bottle</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-tummy-card-border bg-white">
-                {weightQuickTable.map((row) => (
-                  <tr key={row.weight} className="hover:bg-tummy-purple-subtle/30 transition-colors">
-                    <td className="py-4 px-5 font-bold text-tummy-dark">{row.weight}</td>
-                    <td className="py-4 px-5 font-semibold text-tummy-purple">{row.daily}</td>
-                    <td className="py-4 px-5 text-tummy-dark">{row.bottles}</td>
-                    <td className="py-4 px-5 font-semibold text-tummy-dark">{row.perBottle}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        {/* Weight Quick Reference Table (Unit-Aware) */}
+        <FormulaWeightTable />
 
         {/* Related Links */}
         <section className="mb-16 grid grid-cols-1 sm:grid-cols-3 gap-4">

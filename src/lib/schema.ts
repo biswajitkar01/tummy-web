@@ -198,3 +198,32 @@ export function generateMedicalWebPageSchema({
     },
   };
 }
+
+/**
+ * Generate HowTo Schema.org JSON-LD for procedural guides (AEO)
+ */
+export function generateHowToSchema({
+  name,
+  description,
+  url,
+  steps,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  steps: { name: string; text: string }[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    description,
+    url: `${siteConfig.url}${url}`,
+    step: steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  };
+}
