@@ -23,12 +23,20 @@
 - [Cluster Feeding Newborn Guide](https://tummy.health/guides/cluster-feeding-newborn): Peak cluster feeding ages (Day 2–3, 3 weeks, 6 weeks), duration, and milk supply reassurance.
 - [How to Warm Breast Milk Safely](https://tummy.health/guides/how-to-warm-breast-milk): Step-by-step CDC warm water bath method and safety rules.
 - [Exclusive Pumping Schedule (0–12 Months)](https://tummy.health/guides/exclusive-pumping-schedule): Pumping frequency from 8–10x/day newborn schedules through supply regulation at 12 weeks.
+- [Power Pumping Schedule (20-10-10-10-10)](https://tummy.health/guides/power-pumping-schedule): 1-hour daily power pumping formula to mimic cluster feeding and boost breast milk supply.
+- [Paced Bottle Feeding Guide](https://tummy.health/guides/paced-bottle-feeding): 5-step upright horizontal bottle technique to prevent overfeeding, reduce gas, and protect breastfeeding.
+- [Newborn Hiccups Guide](https://tummy.health/guides/newborn-hiccups): Why newborns hiccup after feeds, safe soothing methods, and when to call a pediatrician.
+- [How to Burp a Newborn](https://tummy.health/guides/how-to-burp-a-newborn): 3 pediatrician-approved burping positions and step-by-step gas relief tips.
 - [Breastfeeding & Pumping Master Guide](https://tummy.health/guides/breastfeeding-pumping-guide): Latch timing, milk bank inventory, power pumping, and CDC storage rules.
 
 ## Sleep, Diaper & Growth Guides
 - [Newborn Sleep Schedule (Weeks 1–8)](https://tummy.health/guides/newborn-sleep-schedule): 14–17 hours total sleep, 35–60 min wake windows, day/night confusion fixes, and AAP safe sleep rules.
 - [2-Month-Old Sleep Schedule](https://tummy.health/guides/2-month-old-sleep-schedule): 14–17 hours total sleep, 60–90 min wake windows, and 4–5 nap sample schedule.
 - [3-Month-Old Sleep Schedule](https://tummy.health/guides/3-month-old-sleep-schedule): 14–16 hours total sleep, 75–110 min wake windows, and 4-nap daily routine.
+- [4-Month Sleep Regression Guide](https://tummy.health/guides/4-month-sleep-regression): Why sleep cycles mature at 3.5–4.5 months, how long it lasts (2–6 weeks), and gentle survival strategies.
+- [4-Month-Old Sleep Schedule](https://tummy.health/guides/4-month-old-sleep-schedule): 14–16 hours total sleep, 90–120 min wake windows, and 3–4 nap routine.
+- [5-Month-Old Sleep Schedule](https://tummy.health/guides/5-month-old-sleep-schedule): 14–15 hours total sleep, 2–2.5 hour wake windows, and 3-nap timetable.
+- [6-Month-Old Sleep Schedule](https://tummy.health/guides/6-month-old-sleep-schedule): 13–15 hours total sleep, 2–3 hour wake windows, and 3-nap to 2-nap transition.
 - [Newborn Wake Windows & Sleep Guide](https://tummy.health/guides/newborn-wake-windows-sleep): Month-by-month wake windows, nap transitions, and AAP safe sleep.
 - [Baby Diaper & Hydration Tracker Guide](https://tummy.health/guides/baby-diaper-tracker): Normal wet/dirty diaper counts, stool color chart, and dehydration red flags.
 - [Baby Growth Percentiles & WHO Curves](https://tummy.health/guides/baby-growth-percentiles): Understanding pediatric growth charts and weight gain velocity.

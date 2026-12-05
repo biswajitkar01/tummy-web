@@ -26,14 +26,15 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Baby Milk Intake Calculator (oz & ml) | AAP Pediatric Guidelines',
+  title: 'Baby Milk Intake Calculator by Weight (oz & ml) | AAP Guidelines',
   description:
-    'Free interactive baby milk intake calculator. Calculate daily and per-bottle formula or breast milk volume in ounces and milliliters based on your baby’s age and weight (AAP standards).',
+    'Free interactive baby milk intake calculator by weight and age. Calculate exact daily and per-bottle breast milk or formula volume in oz and ml using AAP 2.5 oz/lb standards.',
   keywords: [
+    'baby milk intake calculator by weight',
     'baby milk intake calculator',
-    'how much milk does baby need',
+    'how much milk does baby need by weight',
     'breast milk calculator by weight',
-    'formula calculator by age',
+    'formula calculator by weight and age',
     'baby feeding amount ounces per feed',
     'newborn feeding volume ml',
     'aap baby feeding guidelines',
@@ -42,9 +43,9 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/tools/baby-milk-calculator`,
   },
   openGraph: {
-    title: 'Baby Milk Intake Calculator (oz & ml) — Tummy',
+    title: 'Baby Milk Intake Calculator by Weight (oz & ml) — Tummy',
     description:
-      'Calculate exactly how many ounces or ml of breastmilk or formula your baby needs per day and per feed with our interactive calculator.',
+      'Calculate exactly how many ounces or ml of breastmilk or formula your baby needs per day and per feed by weight.',
     url: `${siteConfig.url}/tools/baby-milk-calculator`,
     type: 'article',
   },
@@ -141,7 +142,7 @@ export default function MilkCalculatorPage() {
             Pediatric Intake Engine
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-tummy-dark leading-tight">
-            Baby Milk Intake Calculator
+            Baby Milk Intake Calculator by Weight
           </h1>
           <p className="text-tummy-muted text-base sm:text-lg">
             Instantly calculate how much breast milk or formula your baby needs per day and per bottle, based on American Academy of Pediatrics (AAP) body-weight standards.

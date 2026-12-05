@@ -137,6 +137,24 @@ export const siteConfig = {
       badge: 'Sleep Schedule',
     },
     {
+      title: '4-Month Sleep Regression Survival Guide',
+      description: 'Why the 4-month sleep shift happens, how long it lasts (2–6 wks), and gentle ways to get sleep back.',
+      href: '/guides/4-month-sleep-regression',
+      badge: 'Sleep Science',
+    },
+    {
+      title: 'Newborn Hiccups & How to Burp a Newborn',
+      description: 'Safe pediatrician-approved ways to soothe newborn hiccups after feeding and 3 easy burping holds.',
+      href: '/guides/newborn-hiccups',
+      badge: 'Newborn Care',
+    },
+    {
+      title: 'Paced Bottle Feeding & Power Pumping',
+      description: 'Step-by-step paced bottle feeding to cut gas and prevent overfeeding, plus the 20-10-10-10-10 pump plan.',
+      href: '/guides/paced-bottle-feeding',
+      badge: 'Feeding Technique',
+    },
+    {
       title: 'Baby Formula Feeding Chart (0–12 Months)',
       description: 'Complete infant formula chart by age and weight, daily maximums, and CDC 2-1-24 safe formula storage rules.',
       href: '/guides/formula-feeding-chart',
